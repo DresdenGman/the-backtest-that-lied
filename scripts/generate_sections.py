@@ -63,7 +63,7 @@ Each test evaluated against pre-registered gates with no post-hoc changes.
 # ============================================================
 ws('04_data_and_methodology.tex', f"""\\section{{Data and Methodology}}
 \\subsection{{Data}}
-RQAlpha A-share daily market-data bundle, {int(F("historically_listed_stocks")):,} historically listed stocks (every stock that appears in the bundle). The modelling experiments report a point-in-time universe of {m["target_leak_before_ic"]["universe"].replace("PIT ", "")}, without survivorship filters; the selection rules that take the first count to the second are not documented in this report. Daily OHLCV aggregated to monthly. True PIT fundamental data (market cap, book value, earnings, industry) was unavailable.
+RQAlpha A-share daily market-data bundle, {int(F("historically_listed_stocks")):,} historically listed stocks (from the bundle metadata). The modelling experiments report a point-in-time universe of {m["target_leak_before_ic"]["universe"].replace("PIT ", "")}, without survivorship filters; the selection rules that take the first count to the second are not documented in this report. Daily OHLCV aggregated to monthly. True PIT fundamental data (market cap, book value, earnings, industry) was unavailable.
 
 \\subsection{{Features}}
 20 ranked technical indicators: momentum (5/10/20/60/120-day), volatility (5/20/60-day), volume (5/20-day turnover), MA deviation (20/60-day), channel position, RSI(14), turnover, reversal (1/5-day), cross-sectional rank, skewness, breadth. All rank-normalized to $[-1,1]$ per month.

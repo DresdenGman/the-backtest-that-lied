@@ -4,6 +4,8 @@
 
 A research project demonstrating that clean negative results are more valuable than profitable-looking lies.
 
+> **Scope of this repository:** it contains the recorded evidence (`data/evidence.json`), the report, the website and validation scripts. It contains no model, feature-engineering or IC-computation code, so the reported numbers cannot be recomputed from this repository; the validators check internal consistency only.
+
 ## Central Conclusion
 
 **The signal was real. The strategy was not.**
@@ -14,7 +16,7 @@ Statistical predictability and economic investability are different things — a
 
 ## The Three Collapses
 
-1. **Statistical Illusion** — IC 0.94 → 0.10 after fixing contemporaneous target leakage (89% collapse)
+1. **Statistical Illusion** — IC 0.94 → 0.10 after fixing contemporaneous target leakage (89% collapse). This was one of four leakages found in the audit; the others were own-stock factor contamination (IC 0.76 → 0.12 after cross-fitting), a survivorship-biased snapshot universe, and calendar information in raw feature levels.
 2. **Economic Implementation** — Statistically significant rankings failed to produce positive absolute returns with real costs and execution timing
 3. **Scalability** — Positive full-universe returns were driven entirely by the lowest-liquidity quintile; U50/U30 returns turned negative
 
@@ -42,7 +44,7 @@ the-backtest-that-lied/
 │   ├── validate_evidence.py    # Primary evidence validator
 │   └── serve.py                # Local development server
 ├── tests/
-│   └── test_evidence.py        # Unit tests for evidence integrity
+│   └── test_evidence.py        # Consistency checks on evidence.json
 ├── docs/
 │   ├── EVIDENCE_SCHEMA.md
 │   ├── EXPERIMENT_LEDGER.md
@@ -76,7 +78,7 @@ python -m unittest discover -s tests
 
 - 3-fold walk-forward validation (2010-2024)
 - 20-seed LightGBM ensemble
-- Point-in-time universe (4,073 A-shares)
+- Point-in-time universe (4,073 A-shares; the RQAlpha bundle lists 5,511 historically listed stocks, and the selection rules between the two counts are not documented here)
 - Cross-sectional rank normalization
 - Next-open portfolio execution
 - 5 transaction-cost scenarios

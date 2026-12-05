@@ -3,7 +3,7 @@
 ## Level 1: Evidence Verification ✅ Fully Reproducible
 
 ```bash
-git clone https://github.com/a24300/the-backtest-that-lied.git
+git clone https://github.com/DresdenGman/the-backtest-that-lied.git
 cd the-backtest-that-lied
 python scripts/validate_evidence.py
 python -m unittest discover -s tests

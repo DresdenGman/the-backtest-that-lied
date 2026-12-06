@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""test_evidence.py — Verify evidence.json integrity. No hardcoded research values."""
+"""test_evidence.py — Consistency checks on evidence.json.
+
+These tests check structure and internal consistency only. They do not
+recompute any result; one test pins the headline IC values quoted in the
+README and report.
+"""
 import json, os, sys, unittest
 
 EVIDENCE_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'evidence.json')
@@ -83,7 +88,9 @@ class TestEvidence(unittest.TestCase):
                 self.assertEqual(bu_cat, au_cat,
                     f"Collapse '{c['id']}' compares incompatible units: '{bu}' vs '{au}'")
 
-    def test_89_pct_collapse_derives_from_0_94_to_0_10(self):
+    def test_headline_ic_values_match_quoted_89_pct_collapse(self):
+        # Consistency check only: pins the quoted 0.94 / 0.10 / 89% figures to
+        # the values stored in evidence.json. Nothing is derived from model output.
         metrics = self.data.get('metrics', {})
         if 'target_leak_before_ic' in metrics and 'target_leak_after_ic' in metrics:
             before = metrics['target_leak_before_ic']['value']

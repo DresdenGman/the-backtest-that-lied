@@ -26,7 +26,7 @@ def wa(n, c): open(os.path.join(app, n), 'w').write(c)
 
 # ============================================================
 ws('01_abstract.tex', f"""\\section{{Abstract}}
-A near-perfect cross-sectional prediction signal---monthly rank IC {ic("target_leak_before_ic")} collapsed to {ic("target_leak_after_ic")} after four detected data leakages were corrected.
+A near-perfect cross-sectional prediction signal---monthly rank IC {ic("target_leak_before_ic")} collapsed to {ic("target_leak_after_ic")} when the contemporaneous target leakage was corrected. The audit found four leakages in total; they are listed in Section~\\ref{{sec:collapses}}.
 The surviving signal, mean OOS IC {ic("frozen_baseline_mean_ic")} with Newey--West $t = {raw("frozen_baseline_nw_t6")}$, represented genuine low-liquidity stock-selection ability.
 With executable portfolios and transaction costs, the strategy produced negative absolute returns in the liquid U50 universe (net annual {ret_pct("u50_resid_net_annual")}, max drawdown {dd_pct("u50_max_drawdown")}).
 The OHLCV-only hypothesis was formally terminated. The primary contribution is methodological.
@@ -35,7 +35,7 @@ The OHLCV-only hypothesis was formally terminated. The primary contribution is m
 # ============================================================
 ws('02_introduction.tex', f"""\\section{{Introduction}}
 \\begin{{quote}}\\textit{{A model can predict returns and still fail as a strategy.}}\\end{{quote}}
-Initial result: IC {ic("target_leak_before_ic")} across {int(F("oos_months"))} consecutive OOS months. After four leakages, apparent predictive power collapsed by {cp}\\%.
+Initial result: IC {ic("target_leak_before_ic")} across {int(F("oos_months"))} consecutive OOS months. Correcting the contemporaneous target reduced the IC to {ic("target_leak_after_ic")}, an {cp}\\% collapse in apparent predictive power. This was one of four leakages found by the audit (Section~\\ref{{sec:collapses}}).
 Retained signal: mean OOS IC {ic("frozen_baseline_mean_ic")}, NW $t = {raw("frozen_baseline_nw_t6")}$.
 \\begin{{enumerate}}[label=(\\arabic*)]
     \\item Predictability: IC {ic("frozen_baseline_mean_ic")} survived null infrastructure.
@@ -63,7 +63,7 @@ Each test evaluated against pre-registered gates with no post-hoc changes.
 # ============================================================
 ws('04_data_and_methodology.tex', f"""\\section{{Data and Methodology}}
 \\subsection{{Data}}
-RQAlpha A-share daily market-data bundle, {raw("historically_listed_stocks")} historically listed stocks. Point-in-time universe without survivorship filters. Daily OHLCV aggregated to monthly. True PIT fundamental data (market cap, book value, earnings, industry) was unavailable.
+RQAlpha A-share daily market-data bundle, {int(F("historically_listed_stocks")):,} historically listed stocks (from the bundle metadata). The modelling experiments report a point-in-time universe of {m["target_leak_before_ic"]["universe"].replace("PIT ", "")}, without survivorship filters; the selection rules that take the first count to the second are not documented in this report. Daily OHLCV aggregated to monthly. True PIT fundamental data (market cap, book value, earnings, industry) was unavailable.
 
 \\subsection{{Features}}
 20 ranked technical indicators: momentum (5/10/20/60/120-day), volatility (5/20/60-day), volume (5/20-day turnover), MA deviation (20/60-day), channel position, RSI(14), turnover, reversal (1/5-day), cross-sectional rank, skewness, breadth. All rank-normalized to $[-1,1]$ per month.
@@ -85,7 +85,9 @@ All numerical claims generated from \\texttt{{data/evidence.json}} ({len(m)} met
 """)
 
 # ============================================================
-ws('05_the_three_collapses.tex', f"""\\section{{The Three Collapses}}
+ws('05_the_three_collapses.tex', f"""\\section{{The Three Collapses}}\\label{{sec:collapses}}
+The audit found four leakages in total: (i) a contemporaneous target, (ii) own-stock contamination of the residualization factors (IC {ic("crossfit_ic_before")} $\\to$ {ic("crossfit_ic_after")} after cross-fitting; Section~\\ref{{sec:resid}}), (iii) a survivorship-biased snapshot universe, replaced by the point-in-time universe, and (iv) calendar and cohort information in raw feature levels, removed by cross-sectional rank normalization. The IC figures in Collapse I measure the target-timing correction only.
+
 \\subsection{{Collapse I: Statistical Illusion}}
 IC {ic("target_leak_before_ic")} $\\to$ {ic("target_leak_after_ic")} after fixing contemporaneous target leakage. {cp}\\% of apparent predictive power was mechanical illusion (absolute decline: {ad:.2f} IC points).
 
@@ -134,7 +136,7 @@ Within-Q1 selection: {ret_pct("q1_within_excess")} per month. The signal was con
 
 # ============================================================
 ws('08_residual_and_horizon.tex', f"""\\section{{Residual and Horizon Tests}}
-\\subsection{{Cross-Fitted Residual Target (RESID)}}
+\\subsection{{Cross-Fitted Residual Target (RESID)}}\\label{{sec:resid}}
 Own-stock contamination: IC {ic("crossfit_ic_before")} $\\to$ {ic("crossfit_ic_after")} after cross-fitting.
 Residualization improved U50 marginally (net {ret_pct("u50_resid_net_annual")}, DD {dd_pct("u50_max_drawdown")}) but could not reach profitability.
 

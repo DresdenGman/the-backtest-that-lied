@@ -158,7 +158,7 @@ Time-aware significance & Passed & Bootstrap CI excludes 0 \\\\
 Within-Q1 selection & Passed & Excess $>0$ \\\\
 Positive U50 return & Failed & Net $<0$ \\\\
 Acceptable drawdown & Failed & DD $>25\\%$ \\\\
-Liquid-universe scalability & Failed & U50/U30 negative \\\\
+Liquid-universe scalability & Failed & U50 negative \\\\
 \\midrule
 \\textbf{{Decision}} & \\textbf{{TERMINATED}} & OHLCV branch closed \\\\
 \\bottomrule

@@ -10,7 +10,7 @@ A research project demonstrating that clean negative results are more valuable t
 
 **The signal was real. The strategy was not.**
 
-Daily OHLCV features contain genuine cross-sectional ranking information concentrated in the lowest-liquidity A-share quintile. However, this signal did not survive the transition to executable, cost-aware, liquidity-filtered portfolios in the U50/U30 universes. After six experimental phases and 200+ LightGBM fits, OHLCV-only development was formally terminated as a scalable core strategy.
+Daily OHLCV features contain genuine cross-sectional ranking information concentrated in the lowest-liquidity A-share quintile. However, this signal did not survive the transition to executable, cost-aware, liquidity-filtered portfolios in the liquid U50 universe. After six experimental phases and 200+ LightGBM fits, OHLCV-only development was formally terminated as a scalable core strategy.
 
 Statistical predictability and economic investability are different things — and knowing when to stop is a research skill.
 
@@ -18,7 +18,7 @@ Statistical predictability and economic investability are different things — a
 
 1. **Statistical Illusion** — IC 0.94 → 0.10 after fixing contemporaneous target leakage (89% collapse). This was one of four leakages found in the audit; the others were own-stock factor contamination (IC 0.76 → 0.12 after cross-fitting), a survivorship-biased snapshot universe, and calendar information in raw feature levels.
 2. **Economic Implementation** — Statistically significant rankings failed to produce positive absolute returns with real costs and execution timing
-3. **Scalability** — Positive full-universe returns were driven entirely by the lowest-liquidity quintile; U50/U30 returns turned negative
+3. **Scalability** — Positive full-universe returns came mainly from the lowest-liquidity quintile (Q1: 48% of holdings, +10.4% net a year; Q2 +3.9%; Q3-Q5 negative). In the liquid U50 universe the residual-target portfolio returned -0.95% net a year.
 
 ## Live Demo
 
